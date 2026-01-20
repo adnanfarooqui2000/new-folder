@@ -1,0 +1,14 @@
+.as {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    background-color:grey;
+    top: 0px;
+}
+.as li{
+    margin: 20px;
+}
+.as li a{
+color: white;
+text-decoration: none;
+}

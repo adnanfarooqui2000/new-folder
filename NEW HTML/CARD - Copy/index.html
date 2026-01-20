@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Header and Animated Layout</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom gradient for menu and top bar */
+    .bg-green-gradient {
+      background: linear-gradient(to right, #006600, #003300);
+    }
+    .top-menu {
+      font-size: 14px;
+    }
+
+    /* Custom styles for search bar */
+    .search-bar {
+      border: 1px solid #006600; /* Green border matching top menu */
+      border-radius: 30px; /* Rounded edges for the search bar */
+      padding-left: 15px;
+    }
+    .category-button {
+      background-color: #006600; /* Green background for the category button */
+      color: white;
+      border-radius: 30px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+    }
+    .search-button {
+      background-color: #006600; /* Green search button */
+      color: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Dropdown styling */
+    .category-dropdown {
+      background-color: white;
+      color: black;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      border-radius: 5px;
+      margin-top: 5px;
+      z-index: 10;
+      position: absolute;
+      width: 200px;
+      display: none; /* Hidden by default */
+    }
+    .category-dropdown.active {
+      display: block; /* Show dropdown when active */
+    }
+    .category-dropdown a {
+      padding: 10px;
+      display: block;
+      text-decoration: none;
+      color: black;
+    }
+    .category-dropdown a:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* Hamburger menu for mobile */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+    }
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+
+ /* Full width container */
+    .animated-container {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background-color: white;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url('img/pharma.gif');
+      background-size: cover; /* Ensures the background image covers the entire section */
+      background-position: center center; /* Centers the image */
+      background-repeat: no-repeat; /* Ensures no image repetition */
+}
+
+    /* Balls for random animation */
+    .ball {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      animation-duration: 5s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    /* Random movement of balls */
+    @keyframes moveRandomly1 {
+      0% { top: 0; left: 0; transform: rotate(0deg); }
+      25% { top: 80%; left: 20%; transform: rotate(120deg); }
+      50% { top: 50%; left: 80%; transform: rotate(240deg); }
+      75% { top: 30%; left: 40%; transform: rotate(360deg); }
+      100% { top: 0; left: 0; transform: rotate(480deg); }
+    }
+
+    @keyframes moveRandomly2 {
+      0% { top: 20%; left: 20%; transform: rotate(0deg); }
+      25% { top: 70%; left: 60%; transform: rotate(-90deg); }
+      50% { top: 30%; left: 40%; transform: rotate(-180deg); }
+      75% { top: 80%; left: 10%; transform: rotate(-270deg); }
+      100% { top: 20%; left: 20%; transform: rotate(-360deg); }
+    }
+
+    @keyframes moveRandomly3 {
+      0% { top: 10%; left: 50%; transform: rotate(0deg); }
+      25% { top: 60%; left: 30%; transform: rotate(45deg); }
+      50% { top: 70%; left: 90%; transform: rotate(90deg); }
+      75% { top: 20%; left: 40%; transform: rotate(135deg); }
+      100% { top: 10%; left: 50%; transform: rotate(180deg); }
+    }
+
+    /* Ball 1 */
+    .ball:nth-child(1) {
+      background-image: url('img/ball1.png');
+      animation: moveRandomly1 6s infinite;
+    }
+
+    /* Ball 2 */
+    .ball:nth-child(2) {
+      background-image: url('img/ball2.png');
+      animation: moveRandomly2 8s infinite;
+    }
+
+    /* Ball 3 */
+    .ball:nth-child(3) {
+      background-image: url('img/ball3.png');
+      animation: moveRandomly3 10s infinite;
+    }
+
+/* Customize the category container */
+    .category-slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 1.5rem;
+      padding: 1rem;
+    }
+
+    .category-item {
+      min-width: 150px; /* Set the width for each category box */
+      text-align: center;
+      border-radius: 10px;
+      background-color: #f8f9fa;
+      padding: 1rem;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .category-item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .category-item:hover {
+      transform: scale(1.05);
+    }
+
+    .category-nav-button {
+      background-color: #006600;
+      color: white;
+      border-radius: 50%;
+      padding: 0.5rem;
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .prev-button {
+      left: 0;
+    }
+
+    .next-button {
+      right: 0;
+    }
+
+
+  .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+.banner-container {
+      display: grid;
+      grid-template-columns: 70% 30%; /* 70% width for main banner, 30% for right section */
+      gap: 1rem;
+      height: 500px; /* Adjust as needed */
+    }
+
+    .banner-1 {
+      background-image: url('img/banner1.png');
+      background-size: cover;
+      background-position: center;
+      border-radius: 10px;
+      height: 100%;
+    }
+
+    .banner-2 {
+      background-image: url('img/banner2.png');
+      background-size: cover;
+      background-position: center;
+      border-radius: 10px;
+      height: 100%;
+    }
+
+    @media (max-width: 1024px) {
+      .banner-container {
+        grid-template-columns: 100%; /* Stack banners on smaller screens */
+        grid-template-rows: auto auto;
+      }
+
+      .banner-1, .banner-2 {
+        height: 300px; /* Adjust height for small screens */
+      }
+    }
+
+
+ /* Green gradient matching the menu background */
+    .bg-green-gradient {
+      background: linear-gradient(to right, #006600, #003300);
+    }
+
+    /* Grid for products */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Responsive grid */
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    /* Styling for individual product cards */
+    .product-card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+      margin: 0.5rem 0;
+      color: #333;
+    }
+
+    .product-card p {
+      color: #f56a00;
+      font-weight: bold;
+    }
+
+    .product-card .add-to-cart {
+      margin-top: 1rem;
+      display: inline-block;
+      background-color: #006600;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .product-card .add-to-cart:hover {
+      background-color: #003300;
+    }
+
+    /* Footer Styling */
+    footer {
+      background-color: #006600;
+      color: white;
+      padding: 2rem;
+    }
+
+    footer .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    footer h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Top Header Section -->
+  <div class="bg-green-gradient text-white py-2">
+    <div class="container mx-auto flex justify-between items-center px-6 top-menu">
+      <!-- Left Menu Items -->
+      <div class="space-x-4">
+        <a href="#" class="hover:text-gray-300">My Account</a>
+        <a href="#" class="hover:text-gray-300">Order Status</a>
+        <a href="#" class="hover:text-gray-300">Wish Lists</a>
+        <a href="#" class="hover:text-gray-300">Gift Certificates</a>
+      </div>
+      <!-- Right Menu Items -->
+      <div class="space-x-4">
+        <a href="#" class="hover:text-gray-300">View Cart</a>
+        <a href="#" class="hover:text-gray-300">Sign in or Create an account</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header Section -->
+  <header class="bg-white py-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      
+      <!-- Logo -->
+      <div class="text-lg font-bold text-gray-700">
+        <a href="#">
+          <img src="img/medipk.jpg" alt="Logo" class="h-12"> <!-- Logo Image Added -->
+        </a>
+      </div>
+
+      <!-- Hamburger Menu for Mobile -->
+      <div class="md:hidden">
+        <button id="hamburger-button" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+          <i class="fas fa-bars fa-lg"></i>
+        </button>
+      </div>
+
+      <!-- Search Bar with Category Button and Search Button (Visible on Desktop Only) -->
+      <div class="flex-1 mx-4 flex items-center space-x-2 hidden md:flex">
+        <!-- Search Input -->
+        <div class="flex-grow relative">
+          <input type="text" placeholder="Search for Product" class="w-full search-bar py-2">
+        </div>
+
+        <!-- Category Dropdown Button -->
+        <div class="relative">
+          <button class="category-button" id="category-button">
+            All Category
+            <i class="fas fa-chevron-down ml-2"></i>
+          </button>
+          <!-- Dropdown List -->
+          <div class="category-dropdown" id="category-dropdown">
+            <a href="#">All Category</a>
+            <a href="#">Buy Percocet Online</a>
+            <a href="#">Buy Xanax Online</a>
+            <a href="#">Buy Valium Online</a>
+            <a href="#">Buy Ambien Online</a>
+            <a href="#">Buy Tramadol Online</a>
+          </div>
+        </div>
+
+        <!-- Search Icon Button -->
+        <div>
+          <button class="search-button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Icons Section (Visible on Desktop Only) -->
+      <div class="flex items-center space-x-4 hidden md:flex">
+        <!-- Wishlist Icon -->
+        <a href="#" class="text-gray-600 hover:text-gray-900">
+          <i class="far fa-heart fa-lg"></i>
+        </a>
+
+        <!-- Cart Icon -->
+        <a href="#" class="text-gray-600 hover:text-gray-900 relative">
+          <i class="fas fa-shopping-cart fa-lg"></i>
+          <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1">3</span>
+        </a>
+
+        <!-- User Icon -->
+        <a href="#" class="text-gray-600 hover:text-gray-900">
+          <i class="far fa-user fa-lg"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Bar Section (Moved above the animated section) -->
+  <nav class="bg-green-gradient text-white py-2">
+    <div class="container mx-auto flex justify-center space-x-8 text-sm">
+      <a href="#" class="hover:text-gray-300">Clothes</a>
+      <a href="#" class="hover:text-gray-300">Toys</a>
+      <a href="#" class="hover:text-gray-300">Shoes</a>
+      <a href="#" class="hover:text-gray-300">Category</a>
+      <a href="#" class="hover:text-gray-300">Privacy</a>
+      <a href="#" class="hover:text-gray-300">Terms</a>
+    </div>
+  </nav>
+
+  <!-- Full-width Banner with Animated Balls -->
+  <div class="animated-container" style="background-image: url('img/pharma.png');">
+    <!-- Animated Balls -->
+    <div class="ball"></div>
+    <div class="ball"></div>
+    <div class="ball"></div>
+  </div>
+
+
+<!-- Category Slider Section -->
+  <section class="relative mt-8">
+    <div class="category-slider flex items-center justify-center relative">
+      <!-- Category 1 -->
+      <div class="category-item">
+        <img src="img/boy-clothes.jpg" alt="Boy Clothes">
+        <p class="font-bold text-gray-700 mt-2">BOY CLOTHES</p>
+      </div>
+      <!-- Category 2 -->
+      <div class="category-item">
+        <img src="img/girl-clothes.jpg" alt="Girl Clothes">
+        <p class="font-bold text-gray-700 mt-2">GIRL CLOTHES</p>
+      </div>
+      <!-- Category 3 -->
+      <div class="category-item">
+        <img src="img/shoes.jpg" alt="Shoes">
+        <p class="font-bold text-gray-700 mt-2">SHOES</p>
+      </div>
+      <!-- Category 4 -->
+      <div class="category-item">
+        <img src="img/toys.jpg" alt="Toys">
+        <p class="font-bold text-gray-700 mt-2">TOYS</p>
+      </div>
+      <!-- Category 5 -->
+      <div class="category-item">
+        <img src="img/feeding.jpg" alt="Feeding">
+        <p class="font-bold text-gray-700 mt-2">FEEDING</p>
+      </div>
+      <!-- Category 6 -->
+      <div class="category-item">
+        <img src="img/furniture.jpg" alt="Furniture">
+        <p class="font-bold text-gray-700 mt-2">FURNITURE</p>
+      </div>
+      <!-- Category 7 -->
+      <div class="category-item">
+        <img src="img/socks.jpg" alt="Socks">
+        <p class="font-bold text-gray-700 mt-2">SOCKS</p>
+      </div>
+	  <div class="category-item">
+        <img src="img/feeding.jpg" alt="Feeding">
+        <p class="font-bold text-gray-700 mt-2">FEEDING</p>
+      </div>
+      <!-- Category 6 -->
+      <div class="category-item">
+        <img src="img/furniture.jpg" alt="Furniture">
+        <p class="font-bold text-gray-700 mt-2">FURNITURE</p>
+      </div>
+      <!-- Category 7 -->
+      <div class="category-item">
+        <img src="img/socks.jpg" alt="Socks">
+        <p class="font-bold text-gray-700 mt-2">SOCKS</p>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="category-nav-button prev-button" id="prevBtn">&#10094;</button>
+    <button class="category-nav-button next-button" id="nextBtn">&#10095;</button>
+  </section>
+
+
+ <!-- Top Recent Products Section -->
+  <section class="container mx-auto mt-12">
+    <h2 class="text-3xl font-bold text-gray-800 text-center mb-8">Top Recent Products</h2>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4">
+      <!-- Product 1 -->
+      <div class="product-card bg-white p-4 rounded-lg shadow-md">
+        <img src="img/product1.jpg" alt="Product 1" class="w-full h-48 object-cover rounded-t-lg">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-gray-800">Product Name 1</h3>
+          <p class="text-gray-600">$49.99</p>
+          <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card bg-white p-4 rounded-lg shadow-md">
+        <img src="img/product2.jpg" alt="Product 2" class="w-full h-48 object-cover rounded-t-lg">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-gray-800">Product Name 2</h3>
+          <p class="text-gray-600">$39.99</p>
+          <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card bg-white p-4 rounded-lg shadow-md">
+        <img src="img/product3.jpg" alt="Product 3" class="w-full h-48 object-cover rounded-t-lg">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-gray-800">Product Name 3</h3>
+          <p class="text-gray-600">$29.99</p>
+          <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card bg-white p-4 rounded-lg shadow-md">
+        <img src="img/product4.jpg" alt="Product 4" class="w-full h-48 object-cover rounded-t-lg">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-gray-800">Product Name 4</h3>
+          <p class="text-gray-600">$19.99</p>
+          <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to Cart</button>
+        </div>
+      </div>
+	<!-- Product 5 -->
+      <div class="product-card bg-white p-4 rounded-lg shadow-md">
+        <img src="img/product5.jpg" alt="Product 4" class="w-full h-48 object-cover rounded-t-lg">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-gray-800">Product Name 4</h3>
+          <p class="text-gray-600">$19.99</p>
+          <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to Cart</button>
+        </div>
+      </div>
+
+<!-- Product 6 -->
+      <div class="product-card bg-white p-4 rounded-lg shadow-md">
+        <img src="img/product6.jpg" alt="Product 4" class="w-full h-48 object-cover rounded-t-lg">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-gray-800">Product Name 4</h3>
+          <p class="text-gray-600">$19.99</p>
+          <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to Cart</button>
+        </div>
+      </div>
+
+	<!-- Product 3 -->
+      <div class="product-card bg-white p-4 rounded-lg shadow-md">
+        <img src="img/product3.jpg" alt="Product 3" class="w-full h-48 object-cover rounded-t-lg">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-gray-800">Product Name 3</h3>
+          <p class="text-gray-600">$29.99</p>
+          <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card bg-white p-4 rounded-lg shadow-md">
+        <img src="img/product4.jpg" alt="Product 4" class="w-full h-48 object-cover rounded-t-lg">
+        <div class="p-4">
+          <h3 class="text-lg font-semibold text-gray-800">Product Name 4</h3>
+          <p class="text-gray-600">$19.99</p>
+          <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+<!-- Main Banner Layout -->
+  <section class="banner-container mt-2">
+
+    <!-- Large Banner (70% Width) -->
+    <div class="banner-1">
+      <!-- This is the larger banner, 70% width -->
+    </div>
+
+    <!-- Right Side (30% Width) -->
+    <div class="banner-2-container">
+      <!-- Top 50% Banner -->
+      <div class="banner-2 banner-2-top">
+        <!-- Top smaller banner, takes 50% height of right-side column -->
+      </div>
+
+    
+      
+    </div>
+  </section>
+
+
+ <!-- Product Grid Section -->
+  <section class="product-grid container mx-auto">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <img src="img/product1.jpg" alt="Product 1">
+      <h3>Adderall® Tablets</h3>
+      <p>$3.99</p>
+      <a href="#" class="add-to-cart">Add To Cart</a>
+    </div>
+
+	<!-- Product 1 -->
+    <div class="product-card">
+      <img src="img/product1.jpg" alt="Product 1">
+      <h3>Adderall® Tablets</h3>
+      <p>$3.99</p>
+      <a href="#" class="add-to-cart">Add To Cart</a>
+    </div>
+
+	<!-- Product 2 -->
+    <div class="product-card">
+      <img src="img/product2.jpg" alt="Product 2">
+      <h3>Kinz Nalbuphine HCL</h3>
+      <p>$4.99</p>
+      <a href="#" class="add-to-cart">Add To Cart</a>
+    </div>
+
+	<!-- Product 1 -->
+    <div class="product-card">
+      <img src="img/product1.jpg" alt="Product 1">
+      <h3>Adderall® Tablets</h3>
+      <p>$3.99</p>
+      <a href="#" class="add-to-cart">Add To Cart</a>
+    </div>
+
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <img src="img/product2.jpg" alt="Product 2">
+      <h3>Kinz Nalbuphine HCL</h3>
+      <p>$4.99</p>
+      <a href="#" class="add-to-cart">Add To Cart</a>
+    </div>
+
+    <!-- More product cards here... -->
+
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="bg-green-gradient text-white">
+    <div class="footer-container container mx-auto">
+      <!-- Contact Us -->
+      <div class="footer-item">
+        <h4>Contact Us</h4>
+        <p>Medi Pk Shop is one of the trustable mail-order pharmacies in the USA that delivers medicines with USPS express at a very genuine price.</p>
+        <p>3701 Deer Ridge Drive, Newark, New Jersey 07102</p>
+        <p><a href="mailto:sales@Medipkshop.com">sales@Medipkshop.com</a></p>
+        <p><a href="https://www.Medipkshop.com">www.Medipkshop.com</a></p>
+      </div>
+
+      <!-- Top Rated Products -->
+      <div class="footer-item">
+        <h4>Top Rated Products</h4>
+        <a href="#">Soma 250mg - $319.00</a>
+        <a href="#">Soma 350mg - $389.00</a>
+        <a href="#">Tramadol 200mg - $379.00</a>
+        <a href="#">Tapentadol 100mg - $335.00</a>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-item">
+        <h4>Quick Links</h4>
+        <a href="#">Blog</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQs</a>
+        <a href="#">Shipping Policy</a>
+      </div>
+
+      <!-- Latest Post -->
+      <div class="footer-item">
+        <h4>Latest Posts</h4>
+        <a href="#">Top Anxiety Symptoms and Medications for Anxiety Disorders</a>
+        <a href="#">Chronic Pain Medication 2024: Effective Relief</a>
+        <a href="#">Anxiety and Sleep: How to Break the Cycle of Insomnia</a>
+        <a href="#">Comparing Dextroamphetamine vs Adderall for ADHD</a>
+      </div>
+    </div>
+    <div class="container mx-auto text-center mt-6">
+      <p>Copyright © 2024 Medipk.com. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Menu -->
+  <div class="mobile-menu bg-white text-gray-900" id="mobile-menu">
+    <div class="p-6">
+      <button id="close-mobile-menu" class="text-gray-600">
+        <i class="fas fa-times fa-lg"></i>
+      </button>
+      <nav class="mt-8">
+        <a href="#" class="block py-2 text-lg hover:text-gray-500">Home</a>
+        <a href="#" class="block py-2 text-lg hover:text-gray-500">Shop</a>
+        <a href="#" class="block py-2 text-lg hover:text-gray-500">About Us</a>
+        <a href="#" class="block py-2 text-lg hover:text-gray-500">Blog</a>
+        <a href="#" class="block py-2 text-lg hover:text-gray-500">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- JavaScript for Hamburger Menu and Dropdown -->
+  <script>
+    const hamburgerButton = document.getElementById('hamburger-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+
+    hamburgerButton.addEventListener('click', () => {
+      mobileMenu.classList.add('active');
+    });
+
+    closeMobileMenu.addEventListener('click', () => {
+      mobileMenu.classList.remove('active');
+    });
+
+    const categoryButton = document.getElementById('category-button');
+    const categoryDropdown = document.getElementById('category-dropdown');
+
+    categoryButton.addEventListener('click', () => {
+      categoryDropdown.classList.toggle('active');
+    });
+
+ const slider = document.querySelector('.category-slider');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+
+    // Scroll right when next button is clicked
+    nextBtn.addEventListener('click', () => {
+      slider.scrollBy({
+        left: 200, // Adjust the scroll amount
+        behavior: 'smooth'
+      });
+    });
+
+    // Scroll left when previous button is clicked
+    prevBtn.addEventListener('click', () => {
+      slider.scrollBy({
+        left: -200, // Adjust the scroll amount
+        behavior: 'smooth'
+      });
+    });
+  </script>
+
+</body>
+</html>

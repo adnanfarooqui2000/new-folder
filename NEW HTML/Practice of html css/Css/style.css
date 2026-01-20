@@ -1,0 +1,19 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    padding: 0;
+}
+.conatiner-fluid{
+    background-color: whitesmoke;
+    font-size: medium;
+}
+.conatiner{
+    border: 0.2rem solid #000;
+}
+.row{
+    display: block;
+    text-align: center;
+    justify-self: center;
+}

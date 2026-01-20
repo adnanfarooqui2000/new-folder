@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the World - Tourism Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- custom link -->
+   <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">ExploreTheWorld</div>
+        <nav>
+            <ul>
+                <li><a href="index-tour.html">Home</a></li>
+                <li><a href="Destination.html">Destinations</a></li>
+                <li><a href="Tours.html">Tours</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reviews.html">Review</a></li>
+            </ul>
+        </nav>
+        <a href="booking.html" class="book-now">Book Now</a>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="heart-icon"> 
+            <i class="fas fa-heart"></i>
+            <p>Couple Packages</p>
+        </div>
+        <h1>Explore the World with Us!</h1>
+        <p>Discover new destinations and adventures</p>
+        <button>Discover More</button>
+    </section>
+    <!-- Modal Popup on Load -->
+    <div id="popup-modal">
+        <div class="modal-content">
+            <h2>Explore Our Packages</h2>
+            <div class="popup">
+                <div>
+                    <h3>Domestic Packages</h3>
+                    <p>Explore local gems with our exclusive domestic travel packages.</p>
+                </div>
+                <div>
+                    <h3>International Packages</h3>
+                    <p>Fly across borders to discover beautiful destinations worldwide.</p>
+                </div>
+                <div>
+                    <h3>Couple Packages</h3>
+                    <p>Perfect romantic getaways with your loved one.</p>
+                </div>
+            </div>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    <section class="tours-packages">
+        <div class="container">
+            <h2 class="section-title">Our Tours Packages</h2>
+            <!-- Domestic Packages -->
+            <h3 class="category-title">Domestic Packages</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/North-Indian.jpeg" alt="Domestic Package 1">
+                    <div class="package-info">
+                        <h3>Noth India</h3>
+                        <p>Enjoy a refreshing retreat at scenic hill stations in the country And Feel The Paradise At North India.</p>
+                        <p class="price">From $500</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="package">
+                    <img src="./img/south.jpg" alt="Domestic Package 2">
+                    <div class="package-info">
+                        <h3>South India</h3>
+                        <p>Experience the magic of the Tropical Region with exciting activities At South India.</p>
+                        <p class="price">From $450</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- International Packages -->
+            <h3 class="category-title">International Packages</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/tropical.jpg" alt="International Package 1">
+                    <div class="package-info">
+                        <h3>Tropical Paradise (Maldives)</h3>
+                        <p>7 days in a tropical island with guided tours and beach relaxation.</p>
+                        <p class="price">From $999</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package">
+                    <img src="./img/europe.jpg" alt="International Package 2">
+                    <div class="package-info">
+                        <h3>European Explorer</h3>
+                        <p>Visit the best cities in Europe with our guided tours.</p>
+                        <p class="price">From $1599</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saudi Hajj & Umrah -->
+            <h3 class="category-title">Saudi Hajj & Umrah</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/hajj.webp" alt="Hajj Package">
+                    <div class="package-info">
+                        <h3>Hajj Package</h3>
+                        <p>Complete Hajj pilgrimage with full guidance and accommodation.<br>Also Explore The Holy Cites Mecca & Medinah With a Wonderful Ziryat</p>
+                        <p class="price">From $2500</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package">
+                    <img src="./img/Makkah-Madina.webp" alt="Umrah Package">
+                    <div class="package-info">
+                        <h3>Umrah Package</h3>
+                        <p>Enjoy a fulfilling Umrah pilgrimage with top facilities.<br>Also Explore The Holy Cites Mecca & Medinah With a Wonderful Ziryat</p>
+                        <p class="price">From $1800</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honeymoon Vacation Packages -->
+            <h3 class="category-title">Honeymoon Vacation Packages</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/beach.jpg" alt="Honeymoon Package 1">
+                    <div class="package-info">
+                        <h3>Tropical Beach Getaway</h3>
+                        <p>Romantic beach resort for the perfect honeymoon vacation.</p>
+                        <p class="price">From $1200</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="package">
+                    <img src="./img/mountain.webp" alt="Honeymoon Package 2">
+                    <div class="package-info">
+                        <h3>Mountain Retreat</h3>
+                        <p>Cozy cabin stays for a romantic time in the mountains.</p>
+                        <p class="price">From $1300</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Explore Europe -->
+            <h3 class="category-title">Explore Europe</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/rome & Paris.jpg" alt="Europe Package 1">
+                    <div class="package-info">
+                        <h3>Rome & Paris</h3>
+                        <p>Discover the magic of Paris and Rome with exclusive tours.</p>
+                        <p class="price">From $1800</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="package">
+                    <img src="./img/Amsterdam & London.png" alt="Europe Package 2">
+                    <div class="package-info">
+                        <h3>London & Amsterdam</h3>
+                        <p>Explore the iconic sights of London and the charm of Amsterdam.</p>
+                        <p class="price">From $1700</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Explore America -->
+            <h3 class="category-title">Explore America</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/usa national park.jpg" alt="America Package 1">
+                    <div class="package-info">
+                        <h3>USA National Parks</h3>
+                        <p>Adventure through the stunning national parks of the USA.</p>
+                        <p class="price">From $1500</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="package">
+                    <img src="./img/las vegas.jpg" alt="America Package 2">
+                    <div class="package-info">
+                        <h3>New York & Las Vegas</h3>
+                        <p>Discover the excitement of New York City and Las Vegas.</p>
+                        <p class="price">From $2000</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <h3 class="category-title">Explore Asia</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/japan.jpg" alt="Asia Package 1">
+                    <div class="package-info">
+                        <h3>Japan Adventure</h3>
+                        <p>Experience the blend of tradition and modernity in Japan with guided tours and unique cultural experiences.</p>
+                        <p class="price">From $1400</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="package">
+                    <img src="./img/thiland.jpg" alt="Asia Package 2">
+                    <div class="package-info">
+                        <h3>Thailand Tropical Escape</h3>
+                        <p>Enjoy the beaches and rich culture of Thailand with our exclusive tour packages.</p>
+                        <p class="price">From $1100</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Explore Africa -->
+            <h3 class="category-title">Explore Africa</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/aferican.webp" alt="Africa Package 1">
+                    <div class="package-info">
+                        <h3>South African Safari</h3>
+                        <p>Explore the wild savannah with our thrilling safari experience in South Africa.</p>
+                        <p class="price">From $1900</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+                <div class="package">
+                    <img src="./img/eygept.webp" alt="Africa Package 2">
+                    <div class="package-info">
+                        <h3>Egyptian Adventure</h3>
+                        <p>Discover the mysteries of ancient Egypt with a guided tour of the Pyramids and more.</p>
+                        <p class="price">From $1500</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Explore Australia -->
+            <h3 class="category-title">Explore Australia</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/Sydney.jpg" alt="Australia Package 1">
+                    <div class="package-info">
+                        <h3>Sydney & The Great Barrier Reef</h3>
+                        <p>Experience Australia's iconic Sydney and the breathtaking Great Barrier Reef.</p>
+                        <p class="price">From $2100</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>    
+                <div class="package">
+                    <img src="./img/outback.jpg" alt="Australia Package 2">
+                    <div class="package-info">
+                        <h3>Outback Adventure</h3>
+                        <p>Explore the rugged outback and witness Australia's natural wonders.</p>
+                        <p class="price">From $1800</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!-- Footer -->
+    <footer>
+        <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <p>&copy; 2024 ExploreTheWorld. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Popup -->
+    <script>
+        // Show the popup when the page loads
+        window.onload = function() {
+            document.getElementById('popup-modal').style.display = 'flex';
+        };
+
+        // Close the popup
+        function closeModal() {
+            document.getElementById('popup-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

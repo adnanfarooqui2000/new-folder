@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap');
+
+*{
+    font-family: 'Montserrat', sans-serif;
+
+}
+
+html{
+    overflow-x: hidden;
+    
+}
+
+body{
+    margin:0px;
+    padding: 0px;
+}
+.top{
+    background-color: brown;
+    padding: 20px 20px 20px 800px;
+     font-size: 15px;
+}
+.top a{
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+.adnan{
+    height: 180px;
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    background-color: burlywood;
+    margin: 0px;
+    position: sticky;
+    top: 0px;
+    }
+    .adnan li a{
+        
+    color: rgb(156, 5, 5);
+        text-decoration: none;
+    }
+    .adnan li{
+        margin: 10px;
+        font-size: 15px;
+        font-weight: 900;
+    }
+    .img1{
+        width: 100px;
+        height: 100px;
+        margin-right: 300px;
+    }
+.da{
+    margin: 0px;
+    color: rgb(107, 0, 0);
+}
+.da1{
+    top: 0px;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN8rTGaFl-ER7vSkFzF-LYS-5PRE0OadsVqArIrm3fBonlhVd6KQDS-S4_NATS0HDzkVk&usqp=CAU');
+    background-repeat: none;
+    background-size: cover;
+    height:1000px;
+    color: rgb(99, 1, 1);
+}
+.da2{
+    top: 0px;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIRQpDjnewd7lO-5BbKQ7l19TLk6ATrrGYJw&usqp=CAU');
+    background-repeat: none;
+    background-size: cover;
+    height:1450px;
+    color: maroon;
+}
+.da2 div img{
+border:20px ;
+padding: 20px 10px 20px 10px;
+}
+.da2 div img{
+    border-radius: 500px;   
+}
+.f{
+    display: flex;
+}
+.div1{
+    margin: 0px 0px;
+}
+
+.f  div a {
+     display: flex; 
+     text-decoration: none;
+    justify-content: center;
+    color: rgb(156, 5, 5);
+    margin: 0px;
+    padding: 10px 10px 10px 10px;
+}
+    .img2{
+        width: 150px;
+        height: 150px;
+        margin-right: 250px;
+        
+    }
+    .f{
+        background-color:burlywood;
+    }
+    .img2{ 
+        margin-top:40px;
+        padding-left:70px;
+    }
+.f{
+    height: 320px;
+}
+    .f div {
+        padding: 5px;
+        margin: 10px;
+        font-weight: 1000;
+    }

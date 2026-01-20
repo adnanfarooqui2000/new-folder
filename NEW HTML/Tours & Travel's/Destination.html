@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the World - Tourism Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- custom link -->
+   <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">ExploreTheWorld</div>
+        <nav>
+            <ul>
+                <li><a href="index-tour.html">Home</a></li>
+                <li><a href="Destination.html">Destinations</a></li>
+                <li><a href="Tours.html">Tours</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reviews.html">Review</a></li>
+            </ul>
+        </nav>
+        <a href="booking.html" class="book-now">Book Now</a>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="heart-icon"> 
+            <i class="fas fa-heart"></i>
+            <p>Couple Packages</p>
+        </div>
+        <h1>Explore the World with Us!</h1>
+        <p>Discover new destinations and adventures</p>
+        <button>Discover More</button>
+    </section>
+    <!-- Modal Popup on Load -->
+    <div id="popup-modal">
+        <div class="modal-content">
+            <h2>Explore Our Packages</h2>
+            <div class="popup">
+                <div>
+                    <h3>Domestic Packages</h3>
+                    <p>Explore local gems with our exclusive domestic travel packages.</p>
+                </div>
+                <div>
+                    <h3>International Packages</h3>
+                    <p>Fly across borders to discover beautiful destinations worldwide.</p>
+                </div>
+                <div>
+                    <h3>Couple Packages</h3>
+                    <p>Perfect romantic getaways with your loved one.</p>
+                </div>
+            </div>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    <!-- Destinations Section -->
+    <section class="destinations">
+        <h2 class="heading">Explore <span>Our Destinations</span></h2>
+        <div class="destination-grid">
+            <div class="destination-item">
+                <img src="./img/bali.webp" alt="Bali">
+                <h3>Bali, Indonesia</h3>
+                <button class="">Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/paris.jpg" alt="Paris">
+                <h3>Paris, France</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/maldives.jpg" alt="Maldives">
+                <h3>Maldives</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/AgraFort.jpg" alt="Maldives">
+                <h3>Agra,India</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/rome.jpg" alt="Rome">
+                <h3>Rome,Italy</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/new york.jpg" alt="USA">
+                <h3>New York,USA</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/istanbul.avif" alt="Turkey">
+                <h3>Istanbul,Turkey</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/giza.webp" alt="Eygpt">
+                <h3>Giza,Eygpt</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/doha.jpg" alt="Qatar">
+                <h3>Doha,Qatar</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/moscow.webp" alt="Russia">
+                <h3>Moscow,Russia</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/tokyo.jpg" alt="Japan">
+                <h3>Tokyo,Japan</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/london.jpeg" alt="UK">
+                <h3>London,United-Kingdom</h3>
+                <button>learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/kuala-lumpur.jpg" alt="Malaysia">
+                <h3>Kaula Lumpur,Malaysia</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/islamabad.jpg" alt="Pakistan">
+                <h3>Islamabadh,Pakistan</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/bangkok.jpg" alt="Thailand">
+                <h3>Bankok,Thailand</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/manama.png" alt="Bahrain">
+                <h3>Manama,Bahrain</h3>
+                <button>learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/Riyadh.webp" alt="Saudi Arab">
+                <h3>Riyadh,Saudi Arab</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/Brasília.jpg" alt="Brazil">
+                <h3>Brasília,Brazil</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/berlin.jpg" alt="Germany">
+                <h3>Berlin,Germany</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/amsterdam.jpg" alt="Netherland">
+                <h3>Amsterdam,Netherland</h3>
+                <button>learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/athens.webp" alt="Greece">
+                <h3>Athens,Greece</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/ottawa.webp" alt="Canada">
+                <h3>Ottawa,Canada</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/madrid.png" alt="Spain">
+                <h3>Madrid,Spain</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/jordan.webp" alt="Jordan">
+                <h3>Amman,Jordan</h3>
+                <button>learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/wellington.jpg" alt="New ZeeLand">
+                <h3>Willington,New ZeeLand</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/muscat.jpg" alt="Oman">
+                <h3>Mascat,Oman</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/beijing.avif" alt="China">
+                <h3>Beijing,China</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/mexico city.jpg" alt="Mexico">
+                <h3>Mexico City,Mexico</h3>
+                <button>learn More</button>
+            </div>
+        </div>
+    </section>
+<!-- contact section ends -->
+    <!-- Footer -->
+    <footer>
+        <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <p>&copy; 2024 ExploreTheWorld. All rights reserved.</p>
+    </footer>
+    <!-- JavaScript for Popup -->
+    <script>
+        // Show the popup when the page loads
+        window.onload = function() {
+            document.getElementById('popup-modal').style.display = 'flex';
+        };
+
+        // Close the popup
+        function closeModal() {
+            document.getElementById('popup-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

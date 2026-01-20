@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Opportunity</title>
+    <!-- Bootstrap link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            background-color: #f4f4f4;
+        }
+        .container-fluid {
+            background-color: #fff;
+        }
+        .container {
+            padding: 20px;
+        }
+        .row h3 {
+            margin: 10px 0;
+            padding: 10px;
+            text-align: center;
+            font-size: 25px;
+            background-color: rgb(131, 74, 131);
+            border-radius: 20px;
+            color: #fff;
+        }
+        .row {
+            background-color: whitesmoke;
+            margin-bottom: 15px;
+            border: 0.2rem solid #000;
+            border-radius: 20px;
+        }
+        .col-lg-6 span {
+            display: block;
+            margin: 10px 0;
+        }
+        .box-1 h6 {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .box-2 span,
+        .box-3 span {
+            font-weight: bold;
+            display: block;
+            padding: 10px;
+            background-color: #777;
+            color: #fff;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .box-4 a {
+            text-decoration: none;
+            color: #fff;
+            background-color: rgb(131, 74, 131)
+            display: inline-block;
+        }
+        .btn button {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: block;
+            margin: 20px auto;
+        }
+        .footer p {
+            font-size: 14px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid mt-4">
+        <div class="container">
+            <div class="row">
+                <h3>{{First_name}}'s Life-Turning Opportunity for You</h3>
+                <div class="col-lg-6">
+                    <span>Hi {{First_name}},</span>
+                    <p>If you struggle financially on a regular basis, this is the ideal funding opportunity to meet your needs promptly and easily.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="box-1">
+                        <h6>Your Info</h6>
+                    </div>
+                    <div class="box-2">
+                        <span>{{First_name}} {{Last_name}}</span>
+                    </div>
+                    <div class="box-3">
+                        <span>{{Email}}</span>
+                    </div>
+                    <div class="box-4">
+                        <a href="#">Amount</a>
+                    </div>
+                </div>
+            </div>
+            <div class="btn">
+                <button>Verify Here</button>
+            </div>
+                <p>This notification email has been sent to you at {{email}}. To unsubscribe, please click <a href="#">here</a> or write to us at:</p>
+        </div>
+    </div>
+</body>
+</html>

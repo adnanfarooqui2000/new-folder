@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the World - Tourism Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- custom link -->
+   <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">ExploreTheWorld</div>
+        <nav>
+            <ul>
+                <li><a href="index-tour.html">Home</a></li>
+                <li><a href="Destination.html">Destinations</a></li>
+                <li><a href="Tours.html">Tours</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reviews.html">Review</a></li>
+            </ul>
+        </nav>
+        <a href="booking.html" class="book-now">Book Now</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="heart-icon"> 
+            <i class="fas fa-heart"></i>
+            <p>Couple Packages</p>
+        </div>
+
+        <h1>Explore the World with Us!</h1>
+        <p>Discover new destinations and adventures</p>
+        <button>Discover More</button>
+    </section>
+
+    <!-- Modal Popup on Load -->
+    <div id="popup-modal">
+        <div class="modal-content">
+            <h2>Explore Our Packages</h2>
+            <div class="popup">
+                <div>
+                    <h3>Domestic Packages</h3>
+                    <p>Explore local gems with our exclusive domestic travel packages.</p>
+                </div>
+                <div>
+                    <h3>International Packages</h3>
+                    <p>Fly across borders to discover beautiful destinations worldwide.</p>
+                </div>
+                <div>
+                    <h3>Couple Packages</h3>
+                    <p>Perfect romantic getaways with your loved one.</p>
+                </div>
+            </div>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    <!-- About Us section start -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h1 class="heading"><span>About</span> Explore World</h1>
+                <p>At Explore World, we believe that travel is the ultimate source of joy, learning, and adventure. Our mission is to provide unforgettable travel experiences that inspire, educate, and open doors to new possibilities. Whether you're looking for the perfect vacation, a once-in-a-lifetime adventure, or a relaxing getaway, we're here to make your dream trip come true.</p>
+                
+                <h2>Our Mission</h2>
+                <p>We strive to make travel accessible, enjoyable, and meaningful for all. With a wide range of destinations and personalized itineraries, we help you explore the world in ways that are unique and enriching.</p>
+
+                <h2>What We Offer</h2>
+                <ul>
+                    <li>Custom Travel Itineraries</li>
+                    <li>Group and Solo Travel Packages</li>
+                    <li>Luxury Travel Experiences</li>
+                    <li>Adventure and Eco-Friendly Tours</li>
+                    <li>24/7 Customer Support</li>
+                </ul>
+
+                <a href="#contact" class="btn">Contact Us</a>
+            </div>
+            <div class="about-image">
+                <img src="./img/international-tour-packages.jpg" alt="Explore World Travel">
+            </div>
+        </div>
+    </div>
+</section>
+<!-- About Us section ends -->
+    <!-- Destinations Section -->
+    <section class="destinations">
+        <h2>Explore Our Destinations</h2>
+        <div class="destination-grid">
+            <div class="destination-item">
+                <img src="./img/bali.webp" alt="Bali">
+                <h3>Bali, Indonesia</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/paris.jpg" alt="Paris">
+                <h3>Paris, France</h3>
+                <button>Learn More</button>
+            </div>
+            <div class="destination-item">
+                <img src="./img/maldives.jpg" alt="Maldives">
+                <h3>Maldives</h3>
+                <button>Learn More</button>
+            </div>
+        </div>
+    </section>
+    <section class="tours-packages">
+        <div class="container">
+            <h2 class="section-title">Our Tours Packages</h2>
+
+            <!-- Domestic Packages -->
+            <h3 class="category-title">Domestic Packages</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/North-Indian.jpeg" alt="Domestic Package 1">
+                    <div class="package-info">
+                        <h3>Noth India</h3>
+                        <p>Enjoy a refreshing retreat at scenic hill stations in the country And Feel The Paradise At North India.</p>
+                        <p class="price">From $500</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package">
+                    <img src="./img/south.jpg" alt="Domestic Package 2">
+                    <div class="package-info">
+                        <h3>South India</h3>
+                        <p>Experience the magic of the Tropical Region with exciting activities At South India.</p>
+                        <p class="price">From $450</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- International Packages -->
+            <h3 class="category-title">International Packages</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/tropical.jpg" alt="International Package 1">
+                    <div class="package-info">
+                        <h3>Tropical Paradise (Maldives)</h3>
+                        <p>7 days in a tropical island with guided tours and beach relaxation.</p>
+                        <p class="price">From $999</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package">
+                    <img src="./img/europe.jpg" alt="International Package 2">
+                    <div class="package-info">
+                        <h3>European Explorer</h3>
+                        <p>Visit the best cities in Europe with our guided tours.</p>
+                        <p class="price">From $1599</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saudi Hajj & Umrah -->
+            <h3 class="category-title">Saudi Hajj & Umrah</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/hajj.webp" alt="Hajj Package">
+                    <div class="package-info">
+                        <h3>Hajj Package</h3>
+                        <p>Complete Hajj pilgrimage with full guidance and accommodation.<br>Also Explore The Holy Cites Mecca & Medinah With a Wonderful Ziryat</p>
+                        <p class="price">From $2500</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package">
+                    <img src="./img/Makkah-Madina.webp" alt="Umrah Package">
+                    <div class="package-info">
+                        <h3>Umrah Package</h3>
+                        <p>Enjoy a fulfilling Umrah pilgrimage with top facilities.<br>Also Explore The Holy Cites Mecca & Medinah With a Wonderful Ziryat</p>
+                        <p class="price">From $1800</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Honeymoon Vacation Packages -->
+            <h3 class="category-title">Honeymoon Vacation Packages</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/beach.jpg" alt="Honeymoon Package 1">
+                    <div class="package-info">
+                        <h3>Tropical Beach Getaway</h3>
+                        <p>Romantic beach resort for the perfect honeymoon vacation.</p>
+                        <p class="price">From $1200</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package">
+                    <img src="./img/mountain.webp" alt="Honeymoon Package 2">
+                    <div class="package-info">
+                        <h3>Mountain Retreat</h3>
+                        <p>Cozy cabin stays for a romantic time in the mountains.</p>
+                        <p class="price">From $1300</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explore Europe -->
+            <h3 class="category-title">Explore Europe</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/rome & Paris.jpg" alt="Europe Package 1">
+                    <div class="package-info">
+                        <h3>Paris & Rome</h3>
+                        <p>Discover the magic of Paris and Rome with exclusive tours.</p>
+                        <p class="price">From $1800</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package">
+                    <img src="./img/Amsterdam & London.png" alt="Europe Package 2">
+                    <div class="package-info">
+                        <h3>London & Amsterdam</h3>
+                        <p>Explore the iconic sights of London and the charm of Amsterdam.</p>
+                        <p class="price">From $1700</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explore America -->
+            <h3 class="category-title">Explore America</h3>
+            <div class="packages-grid">
+                <div class="package">
+                    <img src="./img/usa national park.jpg" alt="America Package 1">
+                    <div class="package-info">
+                        <h3>USA National Parks</h3>
+                        <p>Adventure through the stunning national parks of the USA.</p>
+                        <p class="price">From $1500</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="package">
+                    <img src="./img/las vegas.jpg" alt="America Package 2">
+                    <div class="package-info">
+                        <h3>New York & Las Vegas</h3>
+                        <p>Discover the excitement of New York City and Las Vegas.</p>
+                        <p class="price">From $2000</p>
+                        <a href="#" class="btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Contact section start -->
+<section class="contact" id="contact">
+    <h1 class="heading"><span>Contact</span> Us</h1>
+    <div class="contact-container">
+        <form action="#">
+            <input type="text" placeholder="Name" class="box" required>
+            <input type="email" placeholder="Email" class="box" required>
+            <input type="tel" placeholder="Number" class="box" required>
+            <textarea class="box" placeholder="Message" cols="30" rows="10" required></textarea>
+            <input type="submit" value="Send Message" class="btn">
+        </form>
+        <div class="image">
+            <img src="./img/contact.webp" alt="turkey">
+        </div>
+    </div>
+</section>
+<!-- contact section ends -->
+<!-- REVIEWS STARTS -->
+   <section class="reviews" id="reviews">
+    <h1 class="heading">CUSTOMER<span>'S</span> REVIEWS</h1>
+    <div class="box-container">
+        <div class="box">
+            <div class="star">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem, est sequi incidunt nostrum aliquam id praesentium et tempore ipsa quia neque iste tenetur omnis reprehenderit dolore vel cum aut necessitatibus!</p>
+            <div class="user">
+                <img src="./img/jaxton.jpg" alt="Justin Leon">
+                <div class="user-info">
+                    <h3>Harry Jaxton</h3>
+                    <span>Happy Customer</span>
+                </div>
+            </div>
+            <span class="fas fa-quote-right"></span>
+        </div>
+        <div class="box">
+            <div class="star">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem, est sequi incidunt nostrum aliquam id praesentium et tempore ipsa quia neque iste tenetur omnis reprehenderit dolore vel cum aut necessitatibus!</p>
+            <div class="user">
+                <img src="./img/alex.avif" alt="Andrew Peter">
+                <div class="user-info">
+                    <h3>Alex Leon</h3>
+                    <span>Happy Customer</span>
+                </div>
+            </div>
+            <span class="fas fa-quote-right"></span>
+        </div>
+        <div class="box">
+            <div class="star">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem, est sequi incidunt nostrum aliquam id praesentium et tempore ipsa quia neque iste tenetur omnis reprehenderit dolore vel cum aut necessitatibus!</p>
+            <div class="user">
+                <img src="./img/Daisy.jpg" alt="Laura Lisa">
+                <div class="user-info">
+                    <h3>Daisy Champ </h3>
+                    <span>Happy Customer</span>
+                </div>
+            </div>
+            <span class="fas fa-quote-right"></span>
+        </div>
+    </div>
+</section>
+<!-- REVIEWS ENDS -->
+<!-- Footer -->
+    <footer>
+        <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <p>&copy; 2025 ExploreTheWorld. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Popup -->
+    <script>
+        // Show the popup when the page loads
+        window.onload = function() {
+            document.getElementById('popup-modal').style.display = 'flex';
+        };
+
+        // Close the popup
+        function closeModal() {
+            document.getElementById('popup-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

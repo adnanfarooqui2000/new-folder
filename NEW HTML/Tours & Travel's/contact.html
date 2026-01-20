@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the World - Tourism Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- custom link -->
+   <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">ExploreTheWorld</div>
+        <nav>
+            <ul>
+                <li><a href="index-tour.html">Home</a></li>
+                <li><a href="Destination.html">Destinations</a></li>
+                <li><a href="Tours.html">Tours</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reviews.html">Review</a></li>
+            </ul>
+        </nav>
+        <a href="booking.html" class="book-now">Book Now</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="heart-icon"> 
+            <i class="fas fa-heart"></i>
+            <p>Couple Packages</p>
+        </div>
+
+        <h1>Explore the World with Us!</h1>
+        <p>Discover new destinations and adventures</p>
+        <button>Discover More</button>
+    </section>
+
+    <!-- Modal Popup on Load -->
+    <div id="popup-modal">
+        <div class="modal-content">
+            <h2>Explore Our Packages</h2>
+            <div class="popup">
+                <div>
+                    <h3>Domestic Packages</h3>
+                    <p>Explore local gems with our exclusive domestic travel packages.</p>
+                </div>
+                <div>
+                    <h3>International Packages</h3>
+                    <p>Fly across borders to discover beautiful destinations worldwide.</p>
+                </div>
+                <div>
+                    <h3>Couple Packages</h3>
+                    <p>Perfect romantic getaways with your loved one.</p>
+                </div>
+            </div>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    
+    <!-- Contact section start -->
+<section class="contact" id="contact">
+    <h3 class="heading"><span>Contact</span> Us</h3>
+    <div class="contact-container">
+        <form action="#">
+            <input type="text" placeholder="Name" class="box" required>
+            <input type="email" placeholder="Email" class="box" required>
+            <input type="tel" placeholder="Number" class="box" required>
+            <textarea class="box" placeholder="Message" cols="30" rows="10" required></textarea>
+            <input type="submit" value="Send Message" class="btn">
+        </form>
+        <div class="image">
+            <img src="./img/contact.webp" alt="turkey">
+        </div>
+    </div>
+</section>
+<!-- contact section ends -->
+
+    <!-- Footer -->
+    <footer>
+        <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <p>&copy; 2024 ExploreTheWorld. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Popup -->
+    <script>
+        // Show the popup when the page loads
+        window.onload = function() {
+            document.getElementById('popup-modal').style.display = 'flex';
+        };
+
+        // Close the popup
+        function closeModal() {
+            document.getElementById('popup-modal').style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>

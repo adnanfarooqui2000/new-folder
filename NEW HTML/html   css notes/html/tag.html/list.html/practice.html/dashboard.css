@@ -1,0 +1,14 @@
+body{
+    margin: 0px;
+    padding: 0px;
+}
+aside{
+    background-color: blue;
+    float: left;
+    width: 250px;
+
+}
+.large_screen{
+    border-radius: 50%;
+    width: 70%;
+}

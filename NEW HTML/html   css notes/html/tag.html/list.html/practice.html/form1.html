@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input[type="text"],
+        input[type="password"],
+        button{
+            width: 400px;
+            font-size: 20px;
+            margin: 20px 20px 0px 20px;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+    <script src="form.js"></script>
+<center>
+    <form>
+        <input type="text" onfocus="hidevalidation('nm')"  id="name" placeholder="enter your name"><br>
+        <div style="height: 15px;" id="error_name"></div>
+        <input type="text" onfocus="hidevalidation('em')" id="email" placeholder="enter your email id"><br>
+        <div style="height: 15px;" id="error_email"></div>
+        <input type="text" id="mobile" placeholder="enter your mobile number"><br>
+        <input type="password" id="pass" placeholder="enter your password"><br>
+        <input type="password" id="cpass" placeholder="enter your conform password"><br>
+        <button id="reg" onclick="return show()">REGISTRATION</button>
+    </form>
+</center>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loan-box {
+            background-color: #fff;
+            border: 2px solid #33cc33;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .loan-content h2 {
+            color: #33cc33;
+            font-size: 20px;
+        }
+
+        .discover-btn {
+            background-color: #33cc33;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .discover-btn:hover {
+            background-color: #28a745;
+        }
+
+        .loan-details .input-box {
+            margin-bottom: 15px;
+        }
+
+        .input-box p {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .input-box a {
+            color: #33cc33;
+            text-decoration: none;
+        }
+
+        .input-box a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="loan-box row">
+    <div class="loan-content col-md-6">
+        <h2>Hello {{first_name}}</h2>
+        <p>The loan papers are set up and ready to be electronically signed.</p>
+        <p>Examine your data and click the following link to submit a digital loan application.</p>
+        <button class="discover-btn">DISCOVER MORE</button>
+    </div>
+
+    <div class="loan-details col-md-6 bg-light p-3 rounded">
+        <div class="input-box">
+            <label><strong>Name:</strong></label>
+            <p>{{first_name}} {{last_name}}</p>
+        </div>
+        <div class="input-box">
+            <label><strong>Email:</strong></label>
+            <p>{{email}}</p>
+        </div>
+        <div class="input-box">
+            <label><strong>Amount:</strong></label>
+            <p><a href="#">View Amount</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS and Popper.js (optional) -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

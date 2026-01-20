@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the World - Tourism Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <!-- custom link -->
+   <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">ExploreTheWorld</div>
+        <nav>
+            <ul>
+                <li><a href="index-tour.html">Home</a></li>
+                <li><a href="Destination.html">Destinations</a></li>
+                <li><a href="Tours.html">Tours</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reviews.html">Review</a></li>
+            </ul>
+        </nav>
+        <a href="booking.html" class="book-now">Book Now</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="heart-icon"> 
+            <i class="fas fa-heart"></i>
+            <p>Couple Packages</p>
+        </div>
+
+        <h1>Explore the World with Us!</h1>
+        <p>Discover new destinations and adventures</p>
+        <button>Discover More</button>
+    </section>
+
+    <!-- Modal Popup on Load -->
+    <div id="popup-modal">
+        <div class="modal-content">
+            <h2>Explore Our Packages</h2>
+            <div class="popup">
+                <div>
+                    <h3>Domestic Packages</h3>
+                    <p>Explore local gems with our exclusive domestic travel packages.</p>
+                </div>
+                <div>
+                    <h3>International Packages</h3>
+                    <p>Fly across borders to discover beautiful destinations worldwide.</p>
+                </div>
+                <div>
+                    <h3>Couple Packages</h3>
+                    <p>Perfect romantic getaways with your loved one.</p>
+                </div>
+            </div>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+<!-- About Us section start -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h1 class="heading"><span>About</span> Explore World</h1>
+                <p>At Explore World, we believe that travel is the ultimate source of joy, learning, and adventure. Our mission is to provide unforgettable travel experiences that inspire, educate, and open doors to new possibilities. Whether you're looking for the perfect vacation, a once-in-a-lifetime adventure, or a relaxing getaway, we're here to make your dream trip come true.</p>
+                
+                <h2>Our Mission</h2>
+                <p>We strive to make travel accessible, enjoyable, and meaningful for all. With a wide range of destinations and personalized itineraries, we help you explore the world in ways that are unique and enriching.</p>
+
+                <h2>What We Offer</h2>
+                <ul>
+                    <li>Custom Travel Itineraries</li>
+                    <li>Group and Solo Travel Packages</li>
+                    <li>Luxury Travel Experiences</li>
+                    <li>Adventure and Eco-Friendly Tours</li>
+                    <li>24/7 Customer Support</li>
+                </ul>
+
+                <a href="#contact" class="btn">Contact Us</a>
+            </div>
+            <div class="about-image">
+                <img src="./img/international-tour-packages.jpg" alt="Explore World Travel">
+            </div>
+        </div>
+    </div>
+</section>
+<!-- About Us section ends -->
+
+    <!-- Footer -->
+    <footer>
+        <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <p>&copy; 2024 ExploreTheWorld. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Popup -->
+    <script>
+        // Show the popup when the page loads
+        window.onload = function() {
+            document.getElementById('popup-modal').style.display = 'flex';
+        };
+
+        // Close the popup
+        function closeModal() {
+            document.getElementById('popup-modal').style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>

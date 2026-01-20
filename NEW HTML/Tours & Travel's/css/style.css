@@ -1,0 +1,713 @@
+ /* Global Styles */
+ body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}
+
+a {
+    text-decoration: none;
+    color: #fff;
+}
+
+header {
+    background: #333;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li {
+    display: inline;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.book-now {
+    background-color: #e74c3c;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+/* Hero Section */
+.hero {
+    background: url(/img/bg.avif) no-repeat center center/cover;
+    height: 80vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+.hero button {
+    background-color: #3498db;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Popup Section */
+.popup {
+    position: absolute;
+    top: 10%;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    z-index: 1000;
+}
+
+.popup div {
+    text-align: center;
+}
+
+.popup div h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.heart-icon {
+    color: red;
+    font-size: 48px;
+    text-align: center;
+}
+
+.heart-icon p {
+    color: white;
+}
+
+/* Modal for Popup */
+#popup-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 20px;
+    width: 70%;
+    text-align: center;
+    border-radius: 10px;
+    color: #333;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #3498db;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal-content .close-btn {
+    background-color: #e74c3c;
+}
+.about {
+    padding: 80px 10px;
+    background-color: #f0f0f0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.about-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: center;
+}
+
+.about-text {
+    flex: 1 1 550px;
+}
+
+.about-text .heading {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.about-text .heading span {
+    color: #3498db;
+}
+
+.about-text p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.about-text ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.about-text ul li {
+    font-size: 18px;
+    color: #3498db;
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.about-text ul li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #3498db;
+    font-size: 18px;
+}
+
+.about-text .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #3498db;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.about-text .btn:hover {
+    background-color: #2980b9;
+}
+
+.about-image {
+    
+    flex: 1 1 500px;
+    display: flex;
+    justify-content: center;
+}
+
+.about-image img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column;
+    }
+
+    .about-text, .about-image {
+        flex-basis: 100%;
+    }
+}
+/* Destinations Section */
+.destinations {
+    padding: 50px 20px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.destinations .heading h2 {
+    font-size: 2.2rem;
+    color: #1e90ff;
+    margin-bottom: 40px;
+}
+.destinations .heading span{
+    color: #222;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.destination-item {
+    padding: 5;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.destination-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.destination-item h3 {
+    font-size: 1.6rem;
+    margin: 10px 0;
+    color: #000;
+}
+
+.destination-item button {
+    background-color: #1e90ff; /* Blue button */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.destination-item button:hover {
+    background-color: #1c86ee;
+}
+/* Category Title */
+.category-title {
+    font-size: 1.8rem;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    text-align: left;
+    color: #444;
+    font-weight: 600;
+    border-left: 4px solid #2980b9;
+    padding-left: 10px;
+}
+
+/* Grid Layout */
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.package {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.package:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.package img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.package img:hover {
+    opacity: 0.8;
+}
+
+.package-info {
+    padding: 15px;
+}
+
+.package-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color:#2980b9;
+}
+
+.package-info p {
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2980b9;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #3498db; /* Blue color */
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #2980b9; /* Darker blue on hover */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    h2, h3 {
+        font-size: 1.5rem;
+    }
+
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .package img {
+        height: 250px;
+    }
+}
+
+/* General styles for the reviews section */
+.reviews {
+    padding: 50px 0;
+    background-color: #f8f9fa;
+    text-align: center;
+}
+
+.reviews .heading {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.reviews .heading span {
+    color: #1e90ff; /* Accent color for "Customer's" */
+}
+
+/* Review box container */
+.reviews .box-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Individual review box styles */
+.reviews .box {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    max-width: 300px;
+    position: relative;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.reviews .box:hover {
+    transform: translateY(-10px);
+}
+
+/* Star rating styles */
+.reviews .star {
+    margin-bottom: 15px;
+}
+
+.reviews .star i {
+    color:rgb(255, 221, 26); /* Star color */
+}
+
+/* Testimonial paragraph */
+.reviews .box p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* User info styling */
+.reviews .user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.reviews .user img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.reviews .user-info h3 {
+    font-size: 1.1rem;
+    color: #000;
+    margin: 0;
+}
+
+.reviews .user-info span {
+    font-size: 0.9rem;
+    color: #999;
+}
+
+/* Quote icon */
+.reviews .fas.fa-quote-right {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    font-size: 1.5rem;
+    color: #222; /* Quote icon color */
+    opacity: 0.3;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .reviews .box-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+.contact {
+    padding: 50px 10px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.contact .heading {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.contact .heading span {
+    color: #1e90ff;
+}
+
+.contact-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.contact form {
+    flex: 1 1 450px;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact .box {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.contact .box:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+.contact .btn {
+    padding: 12px 20px;
+    border: none;
+    background-color: #3498db;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.contact .btn:hover {
+    background-color: #3498db;
+}
+
+.contact .image {
+    flex: 1 1 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact .image img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact form, .contact .image {
+        width: 100%;
+    }
+}
+
+/* Footer */
+     footer {
+    padding: 30px;
+    background-color: #333;
+    color: white;
+    text-align: center;
+}
+
+footer ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+footer ul li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+footer ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+footer p {
+    margin: 10px 0 0;
+}
+
+.booking-container {
+    background:#fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #222;
+    font-size: 24px;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+input[type="date"],
+input[type="number"] {
+    padding-right: 35px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #1e90ff;
+    box-shadow: 0 0 5px rgba(30, 144, 255, 0.5);
+}
+
+.btn-submit {
+    background-color: #1e90ff;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #1c86ee;
+}
+
+@media (max-width: 768px) {
+    .booking-container {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input, textarea {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .btn-submit {
+        font-size: 15px;
+        padding: 10px 18px;
+    }
+}
